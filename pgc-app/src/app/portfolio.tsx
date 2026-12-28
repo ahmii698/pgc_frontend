@@ -5,11 +5,14 @@ import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } fr
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Button, Input } from "../components/ui";
 import { Theme } from "../constants/theme";
+import { useSkills } from "../context/SkillsContext";
 import { useStyles } from "../context/ThemeContext";
+import { Skill } from "../data/quiz";
 
 export default function Portfolio() {
   const styles = useStyles(makeStyles);
-  const { skill } = useLocalSearchParams<{ skill?: string }>();
+  const { addPending } = useSkills();
+  const { skill } = useLocalSearchParams<{ skill: Skill }>();
   const [images, setImages] = useState<string[]>([]);
   const [link, setLink] = useState("");
   const [sent, setSent] = useState(false);
@@ -21,6 +24,7 @@ export default function Portfolio() {
 
   const submit = () => {
     if (images.length === 0) return Alert.alert("Error", "Kam az kam 1 certificate ya work sample lagao");
+    if (skill) addPending(skill);
     setSent(true);
   };
 
@@ -28,8 +32,8 @@ export default function Portfolio() {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.center}>
-          <Text style={styles.title}>⏳ Approval Pending</Text>
-          <Text style={styles.info}>Admin check karega, phir profile active hogi.</Text>
+          <Text style={styles.title}>⏳ Request Hold Par Hai</Text>
+          <Text style={styles.info}>Quiz pass ho gaya. Admin approve karega to aap {skill} ke mentor ban jaoge.</Text>
           <Button title="Home Jao" style={styles.space} onPress={() => router.replace("/home")} />
         </View>
       </SafeAreaView>
@@ -40,7 +44,7 @@ export default function Portfolio() {
     <SafeAreaView style={styles.container}>
       <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
         <Text style={styles.title}>Portfolio Upload</Text>
-        <Text style={styles.info}>{skill ? `${skill} ke ` : ""}certificates ya kaam ki photos lagao</Text>
+        <Text style={styles.info}>{skill} ke certificates ya kaam ki photos lagao</Text>
         <TouchableOpacity style={styles.pick} onPress={pickImages}>
           <Text style={styles.pickText}>+ Photos Chuno</Text>
         </TouchableOpacity>

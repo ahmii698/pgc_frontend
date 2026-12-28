@@ -2,6 +2,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { View } from "react-native";
 import ThemeToggle from "../components/ThemeToggle";
+import { SkillsProvider } from "../context/SkillsContext";
 import { ThemeProvider, useTheme } from "../context/ThemeContext";
 
 function Screens() {
@@ -18,7 +19,9 @@ function Screens() {
 export default function RootLayout() {
   return (
     <ThemeProvider>
-      <Screens />
+      <SkillsProvider>
+        <Screens />
+      </SkillsProvider>
     </ThemeProvider>
   );
 }
