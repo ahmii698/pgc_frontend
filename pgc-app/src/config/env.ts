@@ -1,0 +1,15 @@
+const BASE_URL_LOCAL = "http://192.168.1.10:8000/api"; // apne PC ka IP likho
+const BASE_URL_EMULATOR = "http://10.0.2.2:8000/api";
+const BASE_URL_LIVE = "https://your-domain.com/api";
+
+// Yahan se switch karo
+const ENV: "local" | "emulator" | "live" = "local";
+
+const URLS = {
+  local: BASE_URL_LOCAL,
+  emulator: BASE_URL_EMULATOR,
+  live: BASE_URL_LIVE,
+};
+
+export const API_URL = URLS[ENV];
+export const STORAGE_URL = API_URL.replace(/\/api$/, "/storage");
